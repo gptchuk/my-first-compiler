@@ -1,5 +1,4 @@
 module Semantic where
-
 import AST
 
 ----------------------------------------------------------
@@ -174,7 +173,7 @@ verificaInicializacaoComando locais inicializadas comando =
       verificaInicializacaoExpr locais inicializadas expr
       pure (Just (marcaInicializada locais inicializadas nome))
 
-    Leitura nome -> pure (Just inicializadas)
+    Leitura nome -> pure (Just (marcaInicializada locais inicializadas nome))
 
     Imp expr -> do
       verificaInicializacaoExpr locais inicializadas expr

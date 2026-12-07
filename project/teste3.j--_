@@ -1,0 +1,156 @@
+// Teste de regras semanticas. O arquivo deve ser sintaticamente valido.
+
+int soma (int a, int b) {
+    return a + b;
+}
+
+void procedimento () {
+    return;
+}
+
+// Erro: nome de funcao duplicado.
+int repetida () {
+    return 1;
+}
+int repetida () {
+    return 2;
+}
+
+// Erros: parametro duplicado e variaveis locais duplicadas/conflitantes.
+int parametrosDuplicados (int p, int p) {
+    return p;
+}
+int locaisDuplicados (int p) {
+    int p, x, x;
+    return p;
+}
+
+// Erros: variavel nao declarada e funcao sem retorno.
+int identificadorAusente () {
+    return ausente;
+}
+int semRetorno () {
+    int x;
+    x = 1;
+}
+
+// Erro: local usado sem inicializacao.
+int localNaoInicializado (int p) {
+    int x, y, z;
+    x = p;
+    if (p > 0) {
+        y = 1;
+    } else {
+        y = 2;
+    }
+    while (p > 0) {
+        z = 1;
+    }
+    return x + y + z;
+}
+
+// Controle valido: os dois caminhos inicializam x antes do return.
+int inicializadoNosDoisCaminhos (int p) {
+    int x;
+    if (p > 0) {
+        x = 1;
+    } else {
+        x = 2;
+    }
+    return x;
+}
+
+// Erro: nem todos os caminhos da funcao retornam um valor.
+int retornoParcial (int p) {
+    if (p > 0) {
+        return 1;
+    }
+}
+
+// Controle valido: operadores logicos e comparacoes numericas.
+int condicoesLogicas (int p) {
+    if (!(p < 0) && (p < 10 || p == 20)) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+// Controle valido: operacoes numericas com promocao de int para double.
+double operacoesNumericas (int a, double b) {
+    return ((a + b) * b - 1) / 2;
+}
+
+// Aviso esperado: conversao implicita de double para int.
+int conversaoComAviso () {
+    int x;
+    x = 2.5;
+    return x;
+}
+
+// Erros: operacao aritmetica e retorno com tipos incompativeis.
+int aritmeticaIncompativel () {
+    return 1 + "texto";
+}
+
+// Erro: negacao aritmetica de string.
+int negacaoIncompativel () {
+    return -"texto";
+}
+
+// Erro: conversao explicita de string para int.
+int conversaoIncompativel () {
+    return (int) "texto";
+}
+
+// Erro: operandos relacionais incompativeis.
+int relacaoIncompativel () {
+    if ("texto" < 1) {
+        return 1;
+    } else {
+        return 0;
+    }
+}
+
+// Erros: quantidade/tipo de argumentos, funcao ausente,
+// funcao nao void usada como procedimento e void usada como valor.
+int chamadasInvalidas () {
+    int resultado;
+    resultado = soma(1);
+    resultado = soma("texto", 2);
+    resultado = soma(1, 2, 3);
+    resultado = funcaoAusente(1);
+    soma(1, 2);
+    resultado = procedimento();
+    // O analisador atual aceita void dentro de print; este caso evidencia a lacuna.
+    print(procedimento());
+    return resultado;
+}
+
+// Erros: retorno incompatível, return sem valor em funcao nao void,
+// e return com valor em funcao void.
+int retornoIncompativel () {
+    return "texto";
+}
+int retornoSemValor () {
+    return;
+}
+void retornoComValor () {
+    return 1;
+}
+
+{
+    int entrada, saida, naoInicializada;
+    read(entrada);
+    saida = soma(entrada, 1);
+    print(saida);
+    // Comparacao de strings aceita atualmente pelo analisador.
+    if ("a" < "b") {
+        print("ordem");
+    }
+    print(naoInicializada);
+    variavelAusente = 2;
+    read(variavelAusente);
+    saida = funcaoAusente(entrada);
+    return saida;
+}
