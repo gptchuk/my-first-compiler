@@ -190,7 +190,7 @@ ExprLBin
 
 ExprR
     : Expr '==' Expr  { Req $1 $3 }
-    | Expr '!=' Expr  { Rdif $1 $3 }
+    | Expr '/=' Expr  { Rdif $1 $3 }
     | Expr '<' Expr   { Rlt $1 $3 }
     | Expr '>' Expr   { Rgt $1 $3 }
     | Expr '<=' Expr  { Rle $1 $3 }
