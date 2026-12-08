@@ -45,7 +45,7 @@ tokens :-
 
     -- Operadores relacionais
     "=="                            { \_ -> TkEqual }
-    "!="                            { \_ -> TkNotEqual }
+    "/="                            { \_ -> TkNotEqual }
     "<="                            { \_ -> TkLessEqual }
     ">="                            { \_ -> TkGreaterEqual }
     "<"                             { \_ -> TkLess }

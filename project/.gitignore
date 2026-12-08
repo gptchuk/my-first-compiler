@@ -3,3 +3,6 @@
 Parser.hs
 Lexer.hs
 compiler
+compiler.exe
+*.j
+*.class

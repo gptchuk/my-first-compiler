@@ -3,7 +3,7 @@ module Parser where
 
 import Token
 import AST
-import qualified Lexer as L
+import Lexer
 
 }
 
@@ -26,7 +26,7 @@ import qualified Lexer as L
   print         {TkPrint}
 
   '=='          {TkEqual}
-  '!='          {TkNotEqual}
+  '/='          {TkNotEqual}
   '<='          {TkLessEqual}
   '>='          {TkGreaterEqual}
   '<'           {TkLess}
@@ -205,6 +205,6 @@ parseError s = error ("Parse error:" ++ show s)
 main = do
     putStr "Expressão:"
     s <- getLine
-    let a = parse (L.alexScanTokens s)
+    let a = parse (Lexer.alexScanTokens s)
     print a
 }

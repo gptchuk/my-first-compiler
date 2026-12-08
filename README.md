@@ -63,7 +63,7 @@ ghc Main.hs -o compiler
 
 #### All analyzers commands on one line, for convenience:
 ```
-alex -o Lexer.hs lexer.x; happy --ghc -o Parser.hs parser.y; ghc Main.hs -o compiler; ./compiler filename.j--_;
+clear; alex -o Lexer.hs lexer.x; happy --ghc -o Parser.hs parser.y; ghc Main.hs -o compiler; ./compiler filename.j--_;
 ```
 
 ### From Jasmin Assembly to ByteCode Java

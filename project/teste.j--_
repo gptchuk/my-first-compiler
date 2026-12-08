@@ -11,10 +11,8 @@ double maior (double a, double b)
 int fat (int n)
 {
   int f;
-  
-  f = 0;
-  while (n > 0)
-  { 
+  f = 1;
+  while (n > 1) {
     f = f * n;
     n = n - 1;
   }
@@ -23,7 +21,7 @@ int fat (int n)
 
 int somatorio (int n)
 {
-   int i; 
+   int i;
    double s;
    
    s = 0;
@@ -34,8 +32,7 @@ int somatorio (int n)
        i = i + 1;
    }
    return s;
-}   
-   
+}
 
 void imprimir(string s, double r)
 {
@@ -45,13 +42,14 @@ void imprimir(string s, double r)
 }
 
 {
-  int x, num;
-  double a;
-  
-  print("Numero:");
-  read (num);
-  x = fat (4.5);
-  a = maior (2.5, 10);
-  imprimir("teste:", 1);
+  int a, b;
+  print("Numero fat:");
+  read (a);
+  print (fat (a));
+  print("Maior: a b");
+  read (a);
+  read (b);
+  print (maior(a,b));
+  imprimir ("teste ", 1234);
   return;
 }

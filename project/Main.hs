@@ -5,8 +5,7 @@ import System.FilePath ( takeFileName, takeExtension, dropExtension )
 import Lexer ( alexScanTokens )
 import Parser ( parse )
 import Semantic ( resultado, analisa )
--- import AsmGen ( gerar )
-import ASTPrint ( imprimirPrograma )
+import AsmGen ( gerar )
 
 main :: IO ()
 main = do
@@ -29,12 +28,12 @@ main = do
                     putStr mensagens
                     putStrLn "\nAST analisada: (Análise Semântica)\n"
                     print astAnalisada
-                    -- if houveErro
-                    --     then putStr "\nO assembly não foi gerado."
-                    --     else do
-                    --         let asmGerado = gerar nome astAnalisada
-                    --         writeFile (nome ++ ".j") asmGerado
-                    --         putStr "\nSUCESSO: O assembly foi gerado."
+                    if houveErro
+                        then putStr "\nO assembly não foi gerado por causa dos erros semânticos."
+                        else do
+                            let asmGerado = gerar nome astAnalisada
+                            writeFile (nome ++ ".j") asmGerado
+                            putStr "\nSUCESSO: O assembly foi gerado."
             else
                 putStrLn "Error: invalid file extension."
 
